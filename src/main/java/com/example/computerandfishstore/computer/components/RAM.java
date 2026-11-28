@@ -69,4 +69,15 @@ public class RAM extends RigComponent {
 		);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%d%n%-20s%d%n%-20s%d",
+			super.toString(),
+			"RAM DDR: ", ramDDR,
+			"Speed (MT/s): ", speed,
+			"Capacity (GB): ", capacityGB
+		);
+	}
+
 }

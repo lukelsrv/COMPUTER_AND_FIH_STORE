@@ -31,4 +31,12 @@ public class LiquidCooler extends CPUCooler {
 		return List.of("Type: Liquid Cooling");
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s",
+			super.toString(),
+			"Type: ", "Liquid Cooling");
+	}
+
 }

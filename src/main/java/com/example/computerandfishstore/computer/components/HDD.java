@@ -37,4 +37,12 @@ public class HDD extends Storage {
 		);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s",
+			super.toString(),
+			"Type: ", "HDD");
+	}
+
 }

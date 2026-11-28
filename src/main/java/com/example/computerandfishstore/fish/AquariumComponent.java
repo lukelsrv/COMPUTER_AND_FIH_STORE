@@ -26,4 +26,13 @@ public abstract class AquariumComponent extends StoreItem implements Component<A
 		return componentType;
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s",
+			super.toString(),
+			"Component Type: ", componentType
+		);
+	}
+
 }

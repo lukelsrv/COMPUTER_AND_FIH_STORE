@@ -110,11 +110,14 @@ public class Fish extends AquariumComponent {
 
 	@Override
 	public String toString() {
-		return String.format("%-20s%-20s%s%n%-20s%s%n%-20s%s%n%n",
-				super.toString(),
-				"Size: ", this.getSize(),
-				"Diet: ", this.getDiet(),
-				"Water type: ", this.getWaterType());
+		return String.format(
+			"%s%n%-20s%s%n%-20s%s%n%-20s%s%n%-20s%,f",
+			super.toString(),
+			"Size: ", getSize(),
+			"Diet: ", getDiet(),
+			"Water Type: ", getWaterType(),
+			"Gallons Need: ", designatedGallons
+		);
 	}
 
 }

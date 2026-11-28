@@ -21,4 +21,14 @@ public record ValidationResult<T>(boolean valid, String message, T result) {
 		this(true, "", result);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%-20s%b%n%-20s%s%n%-20s%s",
+			"Valid: ", valid,
+			"Message: ", message,
+			"Result: ", result
+		);
+	}
+
 }

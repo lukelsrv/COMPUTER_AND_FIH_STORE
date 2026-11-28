@@ -34,4 +34,9 @@ public class CPUCooler extends RigComponent {
 		return List.of();
 	}
 
+	@Override
+	public String toString() {
+		return super.toString();
+	}
+
 }

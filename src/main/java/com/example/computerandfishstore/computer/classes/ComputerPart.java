@@ -16,4 +16,9 @@ public abstract class ComputerPart extends StoreItem {
 		super(name, price);
 	}
 
+	@Override
+	public String toString() {
+		return super.toString();
+	}
+
 }

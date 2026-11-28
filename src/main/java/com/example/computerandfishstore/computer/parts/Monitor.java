@@ -67,4 +67,15 @@ public class Monitor extends ComputerPart {
 		);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%d%n%-20s%d%n%-20s%s",
+			super.toString(),
+			"Width: ", screenWidth,
+			"Length: ", screenLength,
+			"Resolution: ", resolution
+		);
+	}
+
 }

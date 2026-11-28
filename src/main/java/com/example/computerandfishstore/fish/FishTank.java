@@ -51,9 +51,11 @@ public class FishTank extends AquariumComponent {
 
 	@Override
 	public String toString() {
-		return String.format("%s%-20s%.2f%s%n%n",
-				super.toString(),
-				"Tank Size: ", gallons, " gallons");
+		return String.format(
+			"%s%n%-20s%,f",
+			super.toString(),
+			"Gallons: ", gallons
+		);
 	}
 
 }

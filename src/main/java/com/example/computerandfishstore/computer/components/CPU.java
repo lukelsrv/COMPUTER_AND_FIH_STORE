@@ -78,4 +78,15 @@ public class CPU extends RigComponent {
 		);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s%n%-20s%d%n%-20s%d",
+			super.toString(),
+			"Brand Type: ", brandType,
+			"Cores: ", cores,
+			"Processors: ", processors
+		);
+	}
+
 }

@@ -56,4 +56,14 @@ public class Keyboard extends ComputerPart {
 		);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s%n%-20s%b",
+			super.toString(),
+			"Size: ", size,
+			"RGB: ", rgb
+		);
+	}
+
 }

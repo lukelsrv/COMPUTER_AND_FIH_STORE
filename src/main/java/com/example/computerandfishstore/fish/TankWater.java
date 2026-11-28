@@ -40,4 +40,9 @@ public class TankWater extends AquariumComponent {
 		return List.of();
 	}
 
+	@Override
+	public String toString() {
+		return super.toString();
+	}
+
 }

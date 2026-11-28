@@ -44,4 +44,12 @@ public class PowerSupply extends RigComponent {
 		return List.of("Supplies: " + suppliedPower + "W");
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%d",
+			super.toString(),
+			"Supplied Power: ", suppliedPower);
+	}
+
 }

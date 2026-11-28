@@ -11,4 +11,13 @@ public record Validation(boolean valid, String message) {
 		this(valid, "");
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%-20s%b%n%-20s%s",
+			"Valid: ", valid,
+			"Message: ", message
+		);
+	}
+
 }

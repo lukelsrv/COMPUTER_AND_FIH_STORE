@@ -36,4 +36,14 @@ public abstract class RigComponent extends ComputerPart implements Component<Rig
 		return requiredPower;
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s%n%-20s%s",
+			super.toString(),
+			"Component Type: ", componentType,
+			"Required Power: ", requiredPower
+		);
+	}
+
 }

@@ -60,4 +60,14 @@ public class Motherboard extends RigComponent {
 		);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%d%n%-20s%s",
+			super.toString(),
+			"RAM DDR: ", ramDDR,
+			"Supports: ", combine(supportedBrands, ", ")
+		);
+	}
+
 }

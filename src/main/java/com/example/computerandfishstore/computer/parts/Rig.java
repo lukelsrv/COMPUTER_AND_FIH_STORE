@@ -128,6 +128,21 @@ public class Rig extends ComputerPart implements Buildable {
 		);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s%n%-20s%s%n%-20s%s%n%-20s%s%n%-20s%s%n%-20s%s%n%-20s%s%n",
+			super.toString(),
+			"Motherboard: ", motherboard,
+			"CPU: ", cpu,
+			"RAM: ", combine(rams, ", "),
+			"GPU: ", gpu,
+			"Storages: ", combine(storages, ", "),
+			"CPU Cooler: ", cpuCooler,
+			"Power Supply: ", powerSupply
+		);
+	}
+
 	/**
 	 * Builder class for customizing the components of a {@link Rig} before finalization.
 	 */
@@ -272,6 +287,16 @@ public class Rig extends ComputerPart implements Buildable {
 
 			Rig rig = new Rig(name, price, motherboard, cpu, rams, gpu, storages, cpuCooler, powerSupply);
 			return new ValidationResult<>(rig);
+		}
+
+		@Override
+		public String toString() {
+			return String.format(
+				"%-20s%s%n%-20s%d%n%-20s%s",
+				"Current Type: ", currentType,
+				"Current Index: ", currentIndex,
+				"Data: ", data
+			);
 		}
 
 	}

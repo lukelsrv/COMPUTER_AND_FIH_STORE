@@ -31,4 +31,12 @@ public class HeatSink extends CPUCooler {
 		return List.of("Type: Heat Sink");
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s",
+			super.toString(),
+			"Type: ", "Heat Sink");
+	}
+
 }

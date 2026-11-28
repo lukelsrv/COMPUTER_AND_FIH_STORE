@@ -79,8 +79,11 @@ public abstract class StoreItem {
 
 	@Override
 	public String toString() {
-		return String.format("%-20s%.2f%n",
-						"Price: ", price);
+		return String.format(
+			"%-20s%s%n%-20s%,.2f%n%-20s%s",
+			"Name: ", name,
+			"Price: ", price,
+			"Image: ", getImage());
 	}
 
 }

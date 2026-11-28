@@ -45,4 +45,12 @@ public class GPU extends RigComponent {
 		return List.of("Internal RAM: " + capacityGB + "GB");
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%d",
+			super.toString(),
+			"Capacity (GB): ", capacityGB);
+	}
+
 }

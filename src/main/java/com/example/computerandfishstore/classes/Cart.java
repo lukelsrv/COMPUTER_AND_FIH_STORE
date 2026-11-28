@@ -138,9 +138,15 @@ public class Cart {
 	}
 
 	/**
-	 * Clears the cart of all its items
+	 * Clears the cart of all its items.
 	 */
 	public void clearCart(){
 		items.clear();
 	}
+
+	@Override
+	public String toString() {
+		return "items: " + getItemsDisplay();
+	}
+
 }

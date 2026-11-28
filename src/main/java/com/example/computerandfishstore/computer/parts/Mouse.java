@@ -43,4 +43,13 @@ public class Mouse extends ComputerPart {
 		return List.of("Type: " + mouseType);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s",
+			super.toString(),
+			"Type: ", mouseType
+		);
+	}
+
 }

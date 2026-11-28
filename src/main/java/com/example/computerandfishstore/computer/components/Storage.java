@@ -58,4 +58,14 @@ public class Storage extends RigComponent {
 		);
 	}
 
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s%n%-20s%d",
+			super.toString(),
+			"Internal: ", internal,
+			"Capacity (GB): ", capacityGB
+		);
+	}
+
 }

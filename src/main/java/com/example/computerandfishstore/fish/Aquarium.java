@@ -19,6 +19,7 @@ public class Aquarium extends StoreItem implements Buildable {
 	private static final Image IMAGE = getImage("AQUARIUM.png");
 
 	private final FishTank tank;
+	private final TankWater water;
 	private final List<Fish> fishes;
 
 	/**
@@ -26,11 +27,13 @@ public class Aquarium extends StoreItem implements Buildable {
 	 * @param name The name of this Aquarium.
 	 * @param price The price of this Aquarium.
 	 * @param tank The tank of this Aquarium.
+	 * @param water The water type of this Aquarium.
 	 * @param fishes The fish of this Aquarium.
 	 */
-	public Aquarium(String name, double price, FishTank tank, List<Fish> fishes) {
+	public Aquarium(String name, double price, FishTank tank, TankWater water, List<Fish> fishes) {
 		super(name, price);
 		this.tank = tank;
+		this.water = water;
 		this.fishes = fishes;
 	}
 
@@ -39,6 +42,13 @@ public class Aquarium extends StoreItem implements Buildable {
 	 */
 	public FishTank getTank() {
 		return tank;
+	}
+
+	/**
+	 * @return The water type of this Aquarium.
+	 */
+	public TankWater getWater() {
+		return water;
 	}
 
 	/**
@@ -57,7 +67,19 @@ public class Aquarium extends StoreItem implements Buildable {
 	public List<String> getProperties() {
 		return List.of(
 			"Tank: " + tank.getName(),
+			"Water: ", water.getName(),
 			"Fish: " + combine(fishes, "\n\t- ")
+		);
+	}
+
+	@Override
+	public String toString() {
+		return String.format(
+			"%s%n%-20s%s%n%-20s%s%n%-20s%s",
+			super.toString(),
+			"Tank: ", tank,
+			"Water: ", water,
+			"Fish: ", combine(fishes, ", ")
 		);
 	}
 
@@ -247,8 +269,18 @@ public class Aquarium extends StoreItem implements Buildable {
 			if (gallonsUsing > tank.getGallons()) // Ensures the tank can support all the fish.
 				return new ValidationResult<>(false, "The selected tank does not provide enough room for all the selected fish.");
 			double price = getSum(comp -> ((AquariumComponent) comp).getPrice());
-			Aquarium aquarium = new Aquarium(name, price, tank, fishes);
+			Aquarium aquarium = new Aquarium(name, price, tank, water, fishes);
 			return new ValidationResult<>(aquarium);
+		}
+
+		@Override
+		public String toString() {
+			return String.format(
+				"%-20s%s%n%-20s%d%n%-20s%s",
+				"Current Type: ", currentType,
+				"Current Index: ", currentIndex,
+				"Data: ", data
+			);
 		}
 
 	}

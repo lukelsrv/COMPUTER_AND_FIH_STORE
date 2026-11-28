@@ -103,7 +103,8 @@ public class Fish extends AquariumComponent {
 		return List.of(
 			"Size: " + getSize(),
 			"Diet: " + getDiet(),
-			"Water Type: " + getWaterType()
+			"Water Type: " + getWaterType(),
+			"Gallons Need: " + designatedGallons
 		);
 	}
 

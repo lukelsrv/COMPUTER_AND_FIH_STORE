@@ -158,7 +158,7 @@ public class BuilderMenuController<B extends Buildable, C extends ComponentType<
 		String text = "Current Build:\n";
 
 		for (C type : builder.getTypes()) {
-			text += "\n- " + type + ": ";
+			text += "\n- " + type.getDisplay() + ": ";
 			List<Component<B>> components = builder.getData(type);
 			if (components.isEmpty()) {
 				text += "None";
@@ -168,6 +168,7 @@ public class BuilderMenuController<B extends Buildable, C extends ComponentType<
 				StoreItem component = (StoreItem) components.get(0);
 				text += component.getName();
 			} else {
+				text += "(" + components.size() + "/" + type.getMaximum() + ")";
 				for (Component<B> component : components) {
 					StoreItem rigComponent = (StoreItem) component;
 					text += "\n\t- " + rigComponent.getName();

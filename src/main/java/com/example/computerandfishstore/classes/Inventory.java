@@ -148,8 +148,8 @@ public final class Inventory {
 
 		//- Water
 		INVENTORY.addAll(List.of(
-			new TankWater("Fresh Water", false),
-			new TankWater("Salt Water", true)
+			new TankWater("Freshwater", false),
+			new TankWater("Saltwater", true)
 		));
 
 		//-- Aquariums

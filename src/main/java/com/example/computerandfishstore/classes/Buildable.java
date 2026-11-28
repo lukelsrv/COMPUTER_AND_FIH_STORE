@@ -44,6 +44,11 @@ public interface Buildable {
 		 */
 		Class<? extends Component<T>> getComponentClass();
 
+		/**
+		 * @return The string to display this type. Used in menus.
+		 */
+		String getDisplay();
+
 	}
 
 	/**
@@ -175,21 +180,22 @@ public interface Buildable {
 		/**
 		 * Whether the provided component is allowed to be selected.
 		 * Should never be called directly unless you know what you are doing.
+		 * @param type The component type filtering by.
 		 * @param component The component to check.
 		 * @return {@code true} if the component can be selected, otherwise {@code false}.
 		 */
-		<E extends Component<T>> boolean selfFilter(E component);
+		<E extends Component<T>> boolean selfFilter(C type, E component);
 
 		/**
 		 * Whether the provided component is allowed to be selected.
-		 * General handler before being directed to {@link #selfFilter(Component)}.
+		 * General handler before being directed to {@link #selfFilter(ComponentType, Component)}.
 		 * @param component The component to check.
 		 * @return {@code true} if the component can be selected, otherwise {@code false}.
 		 */
 		default <E extends Component<T>> boolean filter(E component) {
 			if (!isCorrectType(component))
 				return false;
-			return selfFilter(component);
+			return selfFilter(getCurrentType(), component);
 		}
 
 		/**

@@ -57,7 +57,7 @@ public class Aquarium extends StoreItem implements Buildable {
 	public List<String> getProperties() {
 		return List.of(
 			"Tank: " + tank.getName(),
-			"Fish: " + combine(fishes, ", ")
+			"Fish: " + combine(fishes, "\n\t- ")
 		);
 	}
 
@@ -115,9 +115,15 @@ public class Aquarium extends StoreItem implements Buildable {
 				currentIndex++;
 			}
 			currentType = COMPONENT_TYPES[currentIndex];
-			List<Component<Aquarium>> components = getData(currentType);
-			if (!components.isEmpty()) { // This component type already has components, remove ones that don't fit anymore.
-				components.removeIf(component -> !filter(component));
+			for (int i = currentIndex; i < COMPONENT_TYPES.length; i++) {
+				AquariumComponentType type = COMPONENT_TYPES[i];
+				List<Component<Aquarium>> components = getData(type);
+				if (!components.isEmpty()) {
+					for (Component<Aquarium> component : new ArrayList<>(components)) {
+						if (!selfFilter(type, component))
+							components.remove(component);
+					}
+				}
 			}
 			return new Validation(true);
 		}
@@ -151,21 +157,26 @@ public class Aquarium extends StoreItem implements Buildable {
 		}
 
 		@Override
-		public <E extends Component<Aquarium>> boolean selfFilter(E component) {
-			if (currentType == AquariumComponentType.FISH) { // Filters displayed Fish by checking against tank water and fish compatibility.
+		public <E extends Component<Aquarium>> boolean selfFilter(AquariumComponentType type, E component) {
+			if (type == AquariumComponentType.FISH) { // Filters displayed Fish by checking against tank water and fish compatibility.
 				Fish currentFish = (Fish) component;
 				TankWater water = getSingle(AquariumComponentType.TANK_WATER);
 				if (currentFish.isSaltwater() != water.isSaltwater())
 					return false;
 				double gallonsUsing = 0;
-				for (Component<Aquarium> comp : getData(currentType)) {
+				boolean excluded = false;
+				for (Component<Aquarium> comp : getData(type)) {
 					Fish fish = (Fish) comp;
+					if (fish == currentFish && !excluded) {
+						excluded = true;
+						continue;
+					}
 					gallonsUsing += fish.getDesignatedGallons();
 					if (fish.isCarnivorous() != currentFish.isCarnivorous())
 						return false;
 				}
 				double gallonsTotal = ((FishTank) getSingle(AquariumComponentType.TANK)).getGallons();
-				return !(currentFish.getDesignatedGallons() > (gallonsTotal - gallonsUsing));
+				return (currentFish.getDesignatedGallons() <= (gallonsTotal - gallonsUsing));
 			}
 			return true;
 		}

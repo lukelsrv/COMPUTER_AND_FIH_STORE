@@ -7,6 +7,8 @@ import com.example.computerandfishstore.computer.classes.ComputerPart;
 import com.example.computerandfishstore.computer.components.*;
 import com.example.computerandfishstore.classes.Validation;
 import com.example.computerandfishstore.classes.ValidationResult;
+import com.example.computerandfishstore.fish.Aquarium;
+import com.example.computerandfishstore.fish.AquariumComponentType;
 import javafx.scene.image.Image;
 
 import java.util.*;
@@ -118,9 +120,9 @@ public class Rig extends ComputerPart implements Buildable {
 		return List.of(
 			"Motherboard: " + motherboard.getName(),
 			"CPU: " + cpu.getName(),
-			"RAM: " + combine(rams, ", "),
+			"RAM: " + combine(rams, "\n\t- "),
 			"GPU: " + gpu.getName(),
-			"Storages: " + combine(storages, ", "),
+			"Storages: " + combine(storages, "\n\t- "),
 			"CPU Cooler: " + cpuCooler.getName(),
 			"Power Supply: " + powerSupply.getName()
 		);
@@ -180,11 +182,14 @@ public class Rig extends ComputerPart implements Buildable {
 				currentIndex++;
 			}
 			currentType = COMPONENT_TYPES[currentIndex];
-			List<Component<Rig>> components = getData(currentType);
-			if (!components.isEmpty()) { // This component type already has components, remove ones that don't fit anymore.
-				for (Component<Rig> component : components) {
-					if (!filter(component))
-						components.remove(component);
+			for (int i = currentIndex; i < COMPONENT_TYPES.length; i++) {
+				RigComponentType type = COMPONENT_TYPES[i];
+				List<Component<Rig>> components = getData(type);
+				if (!components.isEmpty()) {
+					for (Component<Rig> component : new ArrayList<>(components)) {
+						if (!selfFilter(type, component))
+							components.remove(component);
+					}
 				}
 			}
 			return new Validation(true);
@@ -219,8 +224,8 @@ public class Rig extends ComputerPart implements Buildable {
 		}
 
 		@Override
-		public <E extends Component<Rig>> boolean selfFilter(E component) {
-			return switch (currentType) {
+		public <E extends Component<Rig>> boolean selfFilter(RigComponentType type, E component) {
+			return switch (type) {
 				case CPU -> { // Filters displayed CPUs by checking the brand types the selected Motherboard offers.
 					CPU cpu = (CPU) component;
 					yield ((Motherboard) getSingle(RigComponentType.MOTHERBOARD)).getSupportedBrands().stream().anyMatch(cpu::supports);

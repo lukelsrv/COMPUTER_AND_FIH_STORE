@@ -3,6 +3,8 @@ package com.example.computerandfishstore.classes;
 import com.example.computerandfishstore.MainMenu;
 import javafx.scene.image.Image;
 
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -20,17 +22,20 @@ public abstract class StoreItem {
 	}
 
 	/**
-	 * Helper method for combining a list of store items into 1 string by their name and with the provided delimeter.
+	 * Helper method for combining a list of objects into 1 string by their name and with the provided delimeter.
 	 * @param items The items to combine the names of into one string.
 	 * @param delimiter The delimiter to separate with.
 	 * @return The combined string.
 	 */
-	protected static String combine(List<? extends StoreItem> items, String delimiter) {
+	protected static String combine(Collection<?> items, String delimiter) {
 		if (items.isEmpty())
 			return "";
-		String string = items.get(0).getName();
-		for (int i = 1; i < items.size(); i++) {
-			string += delimiter + items.get(i).getName();
+		Iterator<?> iterator = items.iterator();
+		Object first = iterator.next();
+		String string = first instanceof StoreItem item ? item.getName() : first.toString();
+		while (iterator.hasNext()) {
+			Object next = iterator.next();
+			string += delimiter + (next instanceof StoreItem item ? item.getName() : next);
 		}
 		return string;
 	}

@@ -9,14 +9,15 @@ import com.example.computerandfishstore.computer.parts.Rig;
  */
 public enum RigComponentType implements ComponentType<Rig> {
 
-	MOTHERBOARD(Motherboard.class, 1),
-	CPU(CPU.class, 1),
-	RAM(RAM.class, 1, 4),
-	GPU(GPU.class, 1),
-	STORAGE(Storage.class, 1, 10),
-	CPU_COOLER(CPUCooler.class, 1),
-	POWER_SUPPLY(PowerSupply.class, 1);
+	MOTHERBOARD("Motherboard", Motherboard.class, 1),
+	CPU("CPU", CPU.class, 1),
+	RAM("RAM", RAM.class, 1, 4),
+	GPU("GPU", GPU.class, 1),
+	STORAGE("Storage", Storage.class, 1, 10),
+	CPU_COOLER("CPU Cooler", CPUCooler.class, 1),
+	POWER_SUPPLY("Power Supply", PowerSupply.class, 1);
 
+	private final String display;
 	private final Class<? extends RigComponent> componentClass;
 	private final int minimum;
 	private final int maximum;
@@ -26,8 +27,8 @@ public enum RigComponentType implements ComponentType<Rig> {
 	 * @param componentClass The class of the RigComponent associated with this RigComponentType.
 	 * @param amount The amount of RigComponents for this RigComponentType requires to have to build a Rig.
 	 */
-	RigComponentType(Class<? extends RigComponent> componentClass, int amount) {
-		this(componentClass, amount, amount);
+	RigComponentType(String display, Class<? extends RigComponent> componentClass, int amount) {
+		this(display, componentClass, amount, amount);
 	}
 
 	/**
@@ -36,7 +37,8 @@ public enum RigComponentType implements ComponentType<Rig> {
 	 * @param minimum The minimum amount of RigComponents for this RigComponentType requires to have to build a Rig.
 	 * @param maximum The maximum amount of RigComponents for this RigComponentType requires to have to build a Rig.
 	 */
-	RigComponentType(Class<? extends RigComponent> componentClass, int minimum, int maximum) {
+	RigComponentType(String display, Class<? extends RigComponent> componentClass, int minimum, int maximum) {
+		this.display = display;
 		this.componentClass = componentClass;
 		this.minimum = minimum;
 		this.maximum = maximum;
@@ -55,6 +57,11 @@ public enum RigComponentType implements ComponentType<Rig> {
 	@Override
 	public Class<? extends RigComponent> getComponentClass() {
 		return componentClass;
+	}
+
+	@Override
+	public String getDisplay() {
+		return display;
 	}
 
 }

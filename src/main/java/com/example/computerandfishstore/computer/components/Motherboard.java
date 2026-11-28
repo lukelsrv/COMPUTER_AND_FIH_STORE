@@ -56,7 +56,7 @@ public class Motherboard extends RigComponent {
 	public List<String> getProperties() {
 		return List.of(
 			"RAM: DDR" + ramDDR,
-			"Supports: " + supportedBrands
+			"Supports: " + combine(supportedBrands, ", ")
 		);
 	}
 

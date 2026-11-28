@@ -7,10 +7,11 @@ import com.example.computerandfishstore.classes.Buildable.ComponentType;
  */
 public enum AquariumComponentType implements ComponentType<Aquarium> {
 
-	TANK(FishTank.class, 1, 1),
-	TANK_WATER(TankWater.class, 1, 1),
-	FISH(Fish.class, 0, 30);
+	TANK("Fish Tank", FishTank.class, 1, 1),
+	TANK_WATER("Water", TankWater.class, 1, 1),
+	FISH("Fish", Fish.class, 0, 1000);
 
+	private final String display;
 	private final Class<? extends AquariumComponent> componentClass;
 	private final int minimum;
 	private final int maximum;
@@ -21,7 +22,8 @@ public enum AquariumComponentType implements ComponentType<Aquarium> {
 	 * @param minimum The minimum amount of AquariumComponents for this AquariumComponentType requires to have to build an Aquarium.
 	 * @param maximum The maximum amount of AquariumComponents for this AquariumComponentType requires to have to build an Aquarium.
 	 */
-	AquariumComponentType(Class<? extends AquariumComponent> componentClass, int minimum, int maximum) {
+	AquariumComponentType(String display, Class<? extends AquariumComponent> componentClass, int minimum, int maximum) {
+		this.display = display;
 		this.componentClass = componentClass;
 		this.minimum = minimum;
 		this.maximum = maximum;
@@ -40,6 +42,11 @@ public enum AquariumComponentType implements ComponentType<Aquarium> {
 	@Override
 	public int getMaximum() {
 		return maximum;
+	}
+
+	@Override
+	public String getDisplay() {
+		return display;
 	}
 
 }

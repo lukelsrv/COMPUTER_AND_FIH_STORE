@@ -64,6 +64,9 @@ public class CheckoutController {
 		} catch (IOException e) {}
 	}
 
+	/**
+	 * Displays the contents of the cart
+	 */
 	public void displayCart() {
 		CartTextArea.setText(MainMenuController.CART.getDisplay());
 	}

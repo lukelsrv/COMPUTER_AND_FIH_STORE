@@ -104,7 +104,9 @@ public class BuilderMenuController<B extends Buildable, C extends ComponentType<
 			Stage stage = (Stage) nextButton.getScene().getWindow();
 			stage.setScene(new Scene(root));
 			stage.show();
-		} catch (IOException e) {}
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
 	}
 
 	/**

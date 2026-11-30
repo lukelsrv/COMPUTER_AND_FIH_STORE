@@ -46,7 +46,9 @@ public class CheckoutController {
 			Stage stage = (Stage) BackButton.getScene().getWindow();
 			stage.setScene(new Scene(root));
 			stage.show();
-		} catch (IOException e) {}
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
 	}
 
 	/**

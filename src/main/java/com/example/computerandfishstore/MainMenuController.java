@@ -64,6 +64,7 @@ public class MainMenuController {
 	 * Helper method to open the ShopMenu.
 	 */
 	private void toShop() {
+		//AI and stackoverflow were used to help figure out the technique of swapping between fxml sheets
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("ShopMenu.fxml"));
 		Parent root;
 		try {
